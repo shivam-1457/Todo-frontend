@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Todo Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <h2>Todo App</h2>
+
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">My Profile</a>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <!-- TOKEN SECTION -->
+
+    <div class="card">
+
+        <h2>JWT Token</h2>
+
+        <textarea
+            id="token"
+            placeholder="Paste your JWT token here..."
+        ></textarea>
+
+        <button onclick="saveToken()">
+            Use Token
+        </button>
+
+        <p id="tokenMessage"></p>
+
+    </div>
+
+
+    <!-- CREATE TODO -->
+
+    <div class="card">
+
+        <h2>Create Todo</h2>
+
+        <form id="todoForm">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Todo title"
+                required
+            >
+
+            <textarea
+                id="content"
+                placeholder="Todo content"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Add Todo
+            </button>
+
+        </form>
+
+        <p id="todoMessage"></p>
+
+    </div>
+
+
+    <!-- UPDATE TODO -->
+
+    <div class="card">
+
+        <h2>Update Todo</h2>
+
+        <input
+            type="number"
+            id="updateId"
+            placeholder="Todo ID"
+        >
+
+        <input
+            type="text"
+            id="updateTitle"
+            placeholder="New title"
+        >
+
+        <textarea
+            id="updateContent"
+            placeholder="New content"
+        ></textarea>
+
+        <button onclick="updateTodo()">
+            Update Todo
+        </button>
+
+    </div>
+
+
+    <!-- TODO LIST -->
+
+    <div class="card">
+
+        <div class="todo-header">
+
+            <h2>My Todos</h2>
+
+            <button onclick="getTodos()">
+                Refresh
+            </button>
+
+        </div>
+
+        <div id="todoList"></div>
+
+    </div>
+
+</div>
+
+
+<script src="js/todo.js"></script>
+
+</body>
+</html>
